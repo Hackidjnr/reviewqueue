@@ -1,0 +1,25 @@
+{
+  "network": "onyx-1",
+  "hash": "faa66c0156973986d5770506009ba166b3d0b24f4f88f48acab13b0c882763df",
+  "height": "1445836",
+  "execution": {
+    "Error": null,
+    "Data": null,
+    "Events": null,
+    "Log": "msg:0,success:true,log:,events:[]",
+    "Info": ""
+  },
+  "verifiedPackage": {
+    "fee": "12275ugnot",
+    "gas": "12274607",
+    "path": "gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/reviewqueue"
+  },
+  "exactPreparedSourceMatch": true,
+  "activation": "inert",
+  "activationReason": "waiting for a package approver to enable it",
+  "balanceAfterUpload": "99987725ugnot",
+  "feePaid": "12275ugnot",
+  "sequence": "1",
+  "gpasVerdict": "passed",
+  "note": "Upload committed successfully. Active Render still unavailable at verification. Do not resubmit AddPackage."
+}

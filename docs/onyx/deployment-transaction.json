@@ -1,0 +1,21 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "hash": "+qZsAVaXOYbVdwUGAJuhZrPQsk9PiPSKyrE7DIgnY98=",
+    "height": "1445836",
+    "index": 0,
+    "tx_result": {
+      "ResponseBase": {
+        "Error": null,
+        "Data": null,
+        "Events": null,
+        "Log": "msg:0,success:true,log:,events:[]",
+        "Info": ""
+      },
+      "GasWanted": "12274607",
+      "GasUsed": "11158764"
+    }
+  },
+  "note": "Raw transaction bytes omitted. Exact source match independently verified; see verification.json."
+}

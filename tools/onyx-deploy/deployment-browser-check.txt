@@ -1,0 +1,2 @@
+12 strict transaction guard / simulation decoder checks passed. Synthetic fixtures only; no real wallet signing or public-chain simulation passed yet.
+PASS: mock-only deployment workflow: source integrity, signature guard, broadcast locked before simulation, separate acknowledgement, cancel confirmation sends nothing, immediate re-simulation, exact signed bytes broadcast once, repeat locked, receipt. All RPC intercepted; NO REAL BROADCAST.

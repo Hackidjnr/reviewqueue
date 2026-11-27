@@ -1,0 +1,28 @@
+{
+  "passed": 22,
+  "checks": [
+    "Light system preference used on first visit",
+    "Accessible label advertises next action",
+    "Button switches to dark theme",
+    "Dark surfaces actually change",
+    "Accessible pressed state updates",
+    "Preference persisted",
+    "Dark choice survives reload",
+    "Explicit selection overrides system preference",
+    "Dark proposal details inherit theme",
+    "Dark form fields use raised surface",
+    "Keyboard toggles theme back to light",
+    "Light choice survives reload",
+    "Theme preference synchronizes between tabs",
+    "Toggle visible at 390px",
+    "No page overflow at 390px",
+    "Identity picker fits at 390px",
+    "Toggle visible at 360px",
+    "No page overflow at 360px",
+    "Identity picker fits at 360px",
+    "Dark system preference used without saved choice",
+    "Toggle works when storage is blocked",
+    "No browser runtime errors"
+  ],
+  "errors": []
+}

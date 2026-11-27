@@ -1,0 +1,19 @@
+{
+  "passed": 13,
+  "checks": [
+    "Initial four sample proposals",
+    "Chair cannot finalize early",
+    "Second review recorded",
+    "Two approvals finalize approval",
+    "Revision enters new round",
+    "Old reviews preserved",
+    "Old reviews do not unlock finalization",
+    "User text rendered safely",
+    "Demo state persists across reloads",
+    "Empty search state",
+    "Real local Gno realm reachable",
+    "Mobile page has no horizontal overflow",
+    "No browser runtime errors"
+  ],
+  "errors": []
+}

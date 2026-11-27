@@ -1,0 +1,23 @@
+const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+import {writeFile} from 'node:fs/promises';
+const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const p=await browser.newPage({viewport:{width:1440,height:1050}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+const results=[];function ok(name,pass){if(!pass)throw Error(name);results.push(name)}
+await p.goto('http://127.0.0.1:3000');await p.evaluate(()=>localStorage.clear());await p.reload();
+ok('Initial four sample proposals',await p.locator('tr.row').count()===4);
+await p.screenshot({path:new URL('./dashboard.png', import.meta.url).pathname,fullPage:true});
+await p.locator('tr[data-id="1"]').click();ok('Chair cannot finalize early',await p.locator('[data-action="finalize"]').isDisabled());
+await p.keyboard.press('Escape');await p.locator('#role').selectOption('bob');await p.locator('tr[data-id="1"]').click();
+await p.locator('textarea[name="reason"]').fill('A useful workshop. Please publish the resource pack afterwards.');await p.locator('#review button').click();
+ok('Second review recorded',await p.locator('.review').count()===2);await p.keyboard.press('Escape');
+await p.locator('#role').selectOption('chair');await p.locator('tr[data-id="1"]').click();await p.locator('[data-action="finalize"]').click();ok('Two approvals finalize approval',await p.locator('.drawer .badge').first().textContent()==='Approved');await p.keyboard.press('Escape');
+await p.locator('#role').selectOption('author');await p.locator('tr[data-id="4"]').click();await p.locator('#revise textarea').fill('Named custodian: Maya. Returns are recorded at weekly handover sessions.');await p.locator('#revise button').click();ok('Revision enters new round',await p.locator('.drawer').innerText().then(s=>s.includes('Round 2')));ok('Old reviews preserved',await p.locator('.review').count()===2);await p.keyboard.press('Escape');
+await p.locator('#role').selectOption('chair');await p.locator('tr[data-id="4"]').click();await p.locator('[name="first"]').selectOption('alice');await p.locator('[name="second"]').selectOption('bob');await p.locator('#assign button').click();ok('Old reviews do not unlock finalization',await p.locator('[data-action="finalize"]').isDisabled());await p.keyboard.press('Escape');
+await p.locator('#new').click();await p.locator('[name="title"]').fill('<script>unsafe</script>');await p.locator('[name="summary"]').fill('A simple public proposal used to test safe rendering.');await p.locator('#create button').click();ok('User text rendered safely',await p.locator('.drawer h1').textContent()==='<script>unsafe</script>');await p.keyboard.press('Escape');
+await p.reload();ok('Demo state persists across reloads',await p.locator('tr.row').count()===5);
+await p.locator('#search').fill('nonexistent');ok('Empty search state',await p.locator('.empty').count()===1);await p.locator('#search').fill('');
+await p.locator('#chainInfo').click();await p.waitForFunction(()=>document.querySelector('#chainResult')?.textContent.includes('local development chain'));ok('Real local Gno realm reachable',true);await p.keyboard.press('Escape');
+await p.setViewportSize({width:390,height:844});await p.screenshot({path:new URL('./mobile.png', import.meta.url).pathname,fullPage:true});ok('Mobile page has no horizontal overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ok('No browser runtime errors',errors.length===0);
+await writeFile(new URL('./browser-results.json', import.meta.url),JSON.stringify({passed:results.length,checks:results,errors},null,2));
+console.log(JSON.stringify({passed:results.length,checks:results,errors},null,2));await browser.close();

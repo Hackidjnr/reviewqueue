@@ -1,0 +1,67 @@
+=== RUN   TestCreateAndSubmit
+--- PASS: TestCreateAndSubmit (0.00s)
+--- GAS:  1008522
+=== RUN   TestApproval
+--- PASS: TestApproval (0.00s)
+--- GAS:  2024921
+=== RUN   TestRejection
+--- PASS: TestRejection (0.00s)
+--- GAS:  2028181
+=== RUN   TestMixedRequestsChanges
+--- PASS: TestMixedRequestsChanges (0.00s)
+--- GAS:  2026333
+=== RUN   TestNonChairCannotAssign
+--- PASS: TestNonChairCannotAssign (0.00s)
+--- GAS:  1244071
+=== RUN   TestNoSelfReview
+--- PASS: TestNoSelfReview (0.00s)
+--- GAS:  1269202
+=== RUN   TestNoDuplicateAssignees
+--- PASS: TestNoDuplicateAssignees (0.00s)
+--- GAS:  1268346
+=== RUN   TestUnassignedCannotReview
+--- PASS: TestUnassignedCannotReview (0.00s)
+--- GAS:  1511132
+=== RUN   TestNoDuplicateReviews
+--- PASS: TestNoDuplicateReviews (0.00s)
+--- GAS:  1575524
+=== RUN   TestNoEarlyFinalization
+--- PASS: TestNoEarlyFinalization (0.00s)
+--- GAS:  1472768
+=== RUN   TestChairOnlyFinalize
+--- PASS: TestChairOnlyFinalize (0.00s)
+--- GAS:  2041995
+=== RUN   TestEmptyReasonRejected
+--- PASS: TestEmptyReasonRejected (0.00s)
+--- GAS:  1486340
+=== RUN   TestInvalidVerdict
+--- PASS: TestInvalidVerdict (0.00s)
+--- GAS:  1453036
+=== RUN   TestRevisionKeepsHistory
+--- PASS: TestRevisionKeepsHistory (0.00s)
+--- GAS:  2306526
+=== RUN   TestOldReviewsCannotFinalizeNewRound
+--- PASS: TestOldReviewsCannotFinalizeNewRound (0.00s)
+--- GAS:  2563372
+=== RUN   TestAuthorOnlyRevision
+--- PASS: TestAuthorOnlyRevision (0.00s)
+--- GAS:  2084230
+=== RUN   TestNoWithdrawDuringReview
+--- PASS: TestNoWithdrawDuringReview (0.00s)
+--- GAS:  1465551
+=== RUN   TestWithdraw
+--- PASS: TestWithdraw (0.00s)
+--- GAS:  1209253
+=== RUN   TestInvalidWorkspace
+--- PASS: TestInvalidWorkspace (0.00s)
+--- GAS:  561616
+=== RUN   TestNoEmptyTitle
+--- PASS: TestNoEmptyTitle (0.00s)
+--- GAS:  1248374
+=== RUN   TestRenderEscapesInput
+--- PASS: TestRenderEscapesInput (0.00s)
+--- GAS:  7809555
+=== RUN   TestNoReassignmentDuringReview
+--- PASS: TestNoReassignmentDuringReview (0.00s)
+--- GAS:  1527959
+ok      . 	1.47s

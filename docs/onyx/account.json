@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "response": {
+      "ResponseBase": {
+        "Error": null,
+        "Data": "ewogICJCYXNlQWNjb3VudCI6IHsKICAgICJhZGRyZXNzIjogImcxcGx6aDNqMjV3OGw3bXJjNGh0bTl4bjB2ZWtxcXB4ZjVrOWs4YWEiLAogICAgImNvaW5zIjogIjk5OTg3NzI1dWdub3QiLAogICAgInB1YmxpY19rZXkiOiB7CiAgICAgICJAdHlwZSI6ICIvdG0uUHViS2V5U2VjcDI1NmsxIiwKICAgICAgInZhbHVlIjogIkF1Ym1lZFZjaVRPemtOUS9yS296WkJ6ejNWRU1BdXBFRnNHQTYvR1BSM2lhIgogICAgfSwKICAgICJhY2NvdW50X251bWJlciI6ICIyNTEwIiwKICAgICJzZXF1ZW5jZSI6ICIxIgogIH0sCiAgImF0dHJpYnV0ZXMiOiAiMCIKfQ==",
+        "Events": null,
+        "Log": "",
+        "Info": ""
+      },
+      "Key": null,
+      "Value": null,
+      "Proof": null,
+      "Height": "0"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+module = "gno.land/r/reviewqueue_demo/reviewqueue"
+gno = "0.9"
