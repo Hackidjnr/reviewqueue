@@ -1,5 +1,5 @@
 === RUN   TestCreateAndSubmit
---- PASS: TestCreateAndSubmit (0.00s)
+--- PASS: TestCreateAndSubmit (0.02s)
 --- GAS:  1008522
 === RUN   TestApproval
 --- PASS: TestApproval (0.00s)
@@ -64,4 +64,4 @@
 === RUN   TestNoReassignmentDuringReview
 --- PASS: TestNoReassignmentDuringReview (0.00s)
 --- GAS:  1527959
-ok      . 	1.55s
+ok      . 	1.43s

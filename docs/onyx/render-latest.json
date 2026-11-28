@@ -4,12 +4,10 @@
   "result": {
     "response": {
       "ResponseBase": {
-        "Error": {
-          "@type": "/vm.InvalidPkgPathError"
-        },
-        "Data": null,
+        "Error": null,
+        "Data": "IyBSZXZpZXdRdWV1ZQoKU2hhcmVkIHByb3Bvc2Fscy4gUmVhc29uZWQgZGVjaXNpb25zLiBBIHB1YmxpYyByZWNvcmQuCgoqKlVuYXVkaXRlZCBwcm90b3R5cGUuIEFsbCBjb250ZW50IGlzIHB1YmxpYy4gTm8gZnVuZHMsIHRva2VuIHZvdGluZywgaWRlbnRpdHkgdmVyaWZpY2F0aW9uLCBvciBwcm9vZiBvZiByZXZpZXcgcXVhbGl0eS4qKgoKIyMgV29ya3NwYWNlcwoKLSAqKjEgwrcgUmV2aWV3UXVldWUgQ29tbXVuaXR5Kiog4oCUIFJldmlldyBjb21tdW5pdHkgcHJvamVjdCBwcm9wb3NhbHMgd2l0aCB3cml0dGVuIGZlZWRiYWNrIGFuZCB0cmFuc3BhcmVudCBkZWNpc2lvbnMuCgojIyBQcm9wb3NhbHMKCi0gWyMxIEhvc3QgYSBjb21tdW5pdHkgb25ib2FyZGluZyB3b3Jrc2hvcF0oOnByb3Bvc2FsLzEpIMK3IGFwcHJvdmVkIMK3IHJvdW5kIDEKClVzZSB0aGUgQWN0aW9ucyB0YWIgdG8gY3JlYXRlIGEgd29ya3NwYWNlLCBzdWJtaXQgYSBwcm9wb3NhbCwgYXNzaWduIHR3byByZXZpZXdlcnMsIHJldmlldywgYW5kIGZpbmFsaXplLiBUd28gYXBwcm92YWxzIGFwcHJvdmU7IHR3byByZWplY3Rpb25zIHJlamVjdDsgYWxsIG90aGVyIGNvbWJpbmF0aW9ucyByZXF1ZXN0IGNoYW5nZXMuIFRoZSBjaGFpciBjYW5ub3Qgb3ZlcnJpZGUgdGhlIHJ1bGUuCg==",
         "Events": null,
-        "Log": "--= Error =--\nData: vm.InvalidPkgPathError{abciError:vm.abciError{}}\nMsg Traces:\n    0  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89 - package not found: gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/reviewqueue\nStack Trace:\n    0  /gnoroot/tm2/pkg/errors/errors.go:93\n    1  /gnoroot/gno.land/pkg/sdk/vm/errors.go:89\n    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:2005\n    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1970\n    4  /gnoroot/gno.land/pkg/sdk/vm/handler.go:212\n    5  /gnoroot/gno.land/pkg/sdk/vm/handler.go:150\n    6  /gnoroot/tm2/pkg/sdk/baseapp.go:641\n    7  /gnoroot/tm2/pkg/sdk/baseapp.go:473\n    8  /gnoroot/tm2/pkg/bft/abci/client/local_client.go:193\n    9  /gnoroot/tm2/pkg/bft/appconn/app_conn.go:144\n   10  /gnoroot/tm2/pkg/bft/rpc/core/abci.go:29\n... 15 more lines elided",
+        "Log": "",
         "Info": ""
       },
       "Key": null,

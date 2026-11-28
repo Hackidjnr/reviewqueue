@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "response": {
+      "ResponseBase": {
+        "Error": null,
+        "Data": "IyBSZXZpZXdRdWV1ZQoKU2hhcmVkIHByb3Bvc2Fscy4gUmVhc29uZWQgZGVjaXNpb25zLiBBIHB1YmxpYyByZWNvcmQuCgoqKlVuYXVkaXRlZCBwcm90b3R5cGUuIEFsbCBjb250ZW50IGlzIHB1YmxpYy4gTm8gZnVuZHMsIHRva2VuIHZvdGluZywgaWRlbnRpdHkgdmVyaWZpY2F0aW9uLCBvciBwcm9vZiBvZiByZXZpZXcgcXVhbGl0eS4qKgoKIyMgSG9zdCBhIGNvbW11bml0eSBvbmJvYXJkaW5nIHdvcmtzaG9wCgoqKnJldmlld2luZyDCtyBSb3VuZCAxKioKClByb3RvdHlwZSB0ZXN0IHByb3Bvc2FsOiBydW4gYSBmcmVlIG9ubGluZSBzZXNzaW9uIGV4cGxhaW5pbmcgaG93IHRvIHN1Ym1pdCBwcm9wb3NhbHMsIHdyaXRlIHJldmlld3MsIGFuZCBmb2xsb3cgcHVibGljIGRlY2lzaW9ucyBpbiBSZXZpZXdRdWV1ZS4KCiMjIyBQdWJsaWMgaGlzdG9yeQoKLSAxIMK3IHN1Ym1pdHRlZCDCtyBnMXBsemgzajI1dzhsN21yYzRodG05eG4wdmVrcXFweGY1azlrOGFhCgogIEhvc3QgYSBjb21tdW5pdHkgb25ib2FyZGluZyB3b3Jrc2hvcAotIDIgwrcgcmV2aWV3ZXJzIGFzc2lnbmVkIMK3IGcxcGx6aDNqMjV3OGw3bXJjNGh0bTl4bjB2ZWtxcXB4ZjVrOWs4YWEKCiAgZzE5azdybWxya3JhMnoyNmV4enM1eHRxOTU4cHBrdDJ4emRsNjZwaiwgZzFxbTlwdTZ3dnUzcnZuZTY4MHFhbndlc2hyeHFzZmo2ODM0MnhnbQotIDMgwrcgcmV2aWV3IHN1Ym1pdHRlZCDCtyBnMTlrN3JtbHJrcmEyejI2ZXh6czV4dHE5NThwcGt0Mnh6ZGw2NnBqCgogIGFwcHJvdmU6IFNlbGYtY29udHJvbGxlZCBwcm90b3R5cGUgdGVzdDogdGhlIHByb3Bvc2FsIGNsZWFybHkgZXhwbGFpbnMgdGhlIG9uYm9hcmRpbmcgc2Vzc2lvbidzIHB1cnBvc2UgYW5kIHNjb3BlLiBBcHByb3ZlIGZvciB3b3JrZmxvdyB0ZXN0aW5nOyB0aGlzIGlzIG5vdCBhbiBpbmRlcGVuZGVudCBjb21tdW5pdHkgcmV2aWV3Lgo=",
+        "Events": null,
+        "Log": "",
+        "Info": ""
+      },
+      "Key": null,
+      "Value": null,
+      "Proof": null,
+      "Height": "0"
+    }
+  }
+}

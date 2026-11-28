@@ -1,0 +1,27 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "hash": "DS3LtenI6cZ9uyNdwQBN6ctn6Hs+LVJRTb9LRsjzjhI=",
+    "height": "1463325",
+    "index": 0,
+    "tx_result": {
+      "ResponseBase": {
+        "Error": null,
+        "Data": "KDIgaW50KQoK",
+        "Events": [
+          {
+            "@type": "/tm.StorageDepositEvent",
+            "bytes_delta": "2537",
+            "fee_delta": "253700ugnot",
+            "pkg_path": "gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/reviewqueue"
+          }
+        ],
+        "Log": "msg:0,success:true,log:,events:[]",
+        "Info": ""
+      },
+      "GasWanted": "4328696",
+      "GasUsed": "3935859"
+    }
+  }
+}

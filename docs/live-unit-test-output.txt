@@ -1,0 +1,42 @@
+PASS inspect exact signed realm call
+PASS reject changed caller
+PASS reject changed realm
+PASS reject changed func
+PASS reject changed args
+PASS reject changed cap
+PASS reject changed send
+PASS reject changed fee
+PASS reject changed type
+PASS reject changed memo
+PASS reject changed duplicate
+PASS bech32 checksum k9k8aa
+PASS bech32 checksum dl66pj
+PASS bech32 checksum 342xgm
+PASS reject wrong checksum
+PASS reject uppercase address
+PASS chair may assign
+PASS nonchair cannot assign
+PASS disconnected has no authority
+PASS assigned reviewer may review
+PASS author cannot review
+PASS duplicate review blocked
+PASS cannot finalize with one review
+PASS chair may finalize after two reviews
+PASS reviewer cannot finalize
+PASS author may revise
+PASS non-author cannot revise
+PASS terminal state has no mutating actions
+PASS validate CreateWorkspace
+PASS validate Submit
+PASS validate AssignReviewers
+PASS validate SubmitReview
+PASS validate Finalize
+PASS validate Revise
+PASS validate Withdraw
+PASS duplicate reviewers rejected
+PASS invalid verdict rejected
+PASS UTF8 length enforced
+PASS control characters rejected
+PASS empty text rejected
+PASS unsupported function rejected
+41 live-client unit checks passed. Synthetic signatures only; no chain writes.

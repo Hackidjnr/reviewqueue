@@ -2,61 +2,108 @@
 
 **Shared proposals. Reasoned decisions. A public record.**
 
-A community proposal-review prototype for Gnome Tavern. Not affiliated with Gno.land. Unaudited; no funds, token voting, legal arbitration, or verified identities.
+A community proposal-review prototype for Gnome Tavern. Independent and unaudited; not affiliated with Gno.land. No token voting, payment handling, verified identities, or binding legal decisions.
 
-## Status — read this first
+## Current status — what is actually working
 
-- Genuine Gno realm implemented, formatted and linted with Gno v1.8.0 / language 0.9.
-- **22 Gno unit tests passed**, including access controls and revision isolation. See `docs/realm-tests.txt`.
-- Realm loaded and `Render` successfully queried on a **local gnodev chain**, not the public testnet.
-- Responsive browser sandbox implemented; **13 automated browser checks passed**. See `docs/browser-results.json`.
-- Working light/dark mode with a sun/moon header toggle, persistent preference, system-default detection, cross-tab sync, keyboard support and graceful behavior when storage is blocked. All surfaces, dialogs, fields and status badges are themed. Mobile proposals use stacked cards rather than clipped desktop columns.
-- **22 additional theme checks passed**, including 360px/390px layouts and both theme preferences. See `docs/theme-results.json`. Reproduce with `node docs/theme-check.mjs` after installing Playwright.
-- The polished `web/index.html` uses fictional data and localStorage. It **does not connect a wallet or send blockchain transactions**. Its role selector is a simulation, not authentication. Every page labels it DEMO SANDBOX.
-- The website's realm-status dialog queries the separate real local Gno realm through the read-only Node server.
-- **Public Onyx upload committed successfully**, block **1445836**, hash `faa66c0156973986d5770506009ba166b3d0b24f4f88f48acab13b0c882763df`. Transaction source exactly matches `deployments/onyx/realm/`. Fee paid: **0.012275 testnet GNOT**, using free faucet tokens. No purchased funds.
-- **Activation is still pending at the latest verification.** Chain metadata reports `status: inert`, `pending: true`, with reason `waiting for a package approver to enable it`. The package-check service reports `passed`, but active `Render` is not yet available. Successful upload is NOT a working public application. See `docs/onyx/verification.json` and `package-meta-latest.json`.
-- Adena connection, sign-only flow, signed Onyx simulation and user-authorized broadcast worked through the separate utility in `tools/onyx-deploy/`. This does **not** make the polished sandbox wallet-connected.
-- **Activation verification, real application writes, connected-wallet frontend, independent user testing, final demo video, and hackathon submission remain pending.** No claims of traction or audit.
+**Live website:** https://legendary-mandazi-34780c.netlify.app (Onyx testnet only).
 
-## Problem and intended users
+- **Real Gno realm deployed and active on Onyx (`onyx-1`).** Native Render and package metadata have been independently queried successfully.
+- **One complete public-chain approval workflow verified:** create workspace → submit proposal → assign two non-author reviewer addresses → two written approvals → chair finalizes → `approved`, with five proposal-history events.
+- **All three accounts belong to the same user. This is functional testing, not independent adoption or three independent users.** The proposal and reviews disclose this on-chain.
+- **New live frontend in `live/`:** reads actual workspace/proposal/review/history data from Onyx; includes Adena connection, account-aware controls for all seven mutating realm functions, exact-call inspection, sign-only → simulation → separate final broadcast confirmation, transaction receipts, and working light/dark themes.
+- **Real-wallet custom frontend validation completed:** proposal #2 went through Submit → AssignReviewers → two written changes recommendations → Finalize to changes requested → author Revise → fresh assignments → two written approvals → Finalize to **approved, Round 2**. The public chain retains all four reviews across both rounds and all **10 history entries**. These user-operated writes used the hosted frontend with Adena. Evidence: `docs/onyx/proposal-2-finalized.json` and `.md`. Automated signing/broadcast browser tests still use mocks, not real keys.
+- **Tests:** 22 native Gno tests, 41 new live-client unit checks, 25 new live-client browser checks. Historical sandbox checks: 13 workflow + 22 theme checks. These are not independent audits.
+- **Public repository:** https://github.com/Hackidjnr/reviewqueue . This README describes the latest local deliverable; a manual repository upload is needed to publish updates if the repository is still on its first commit.
+- Independent usability testing, final video and hackathon submission remain pending. Hosting and real-wallet acceptance of the main approval/revision workflow are complete; CreateWorkspace and Withdraw have not been real-wallet validated through the custom UI. No prize or security guarantees.
 
-Small builder communities review workshop ideas, shared resources, and community initiatives in chats. Decisions become hard to trace; requests for changes lose context. ReviewQueue gives each proposal an explicit state, two assigned reviewers, written reasons, and retained round history.
+### Public chain links
 
-Initial target: a community coordinator with two independent reviewers and one proposer. This target is an assumption until validated with consenting users.
+- **Realm:** `gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/reviewqueue`
+- [Native realm](https://onyx.testnets.gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/reviewqueue)
+- [Approved test proposal #1](https://onyx.testnets.gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/reviewqueue:proposal/1)
+- [Package-check service](https://gpas.onyx.testnets.gno.land/?path=gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/reviewqueue)
+- Upload block **1445836**, hash `faa66c0156973986d5770506009ba166b3d0b24f4f88f48acab13b0c882763df`.
+- Upload fee **0.012275 testnet GNOT**; later activation/application changes also lock storage deposits and consume fees. All funding came from free Onyx testnet tokens, with no purchased funds.
+- Evidence: `docs/onyx/verification.json`, `package-meta-latest.json`, `first-proposal-finalized.json` and `.md`. Older files showing `inert` or empty state are historical snapshots, not current status.
 
-## Decision workflow
+**Do not redeploy the existing package path. It is already live.**
 
-1. A coordinator creates a workspace and becomes its chair.
-2. An address submits a proposal with title, category, and public summary.
-3. The chair assigns two distinct valid addresses; neither may be the author. Reviewers cannot change mid-round.
-4. Each reviewer publishes one verdict (`approve`, `changes`, `reject`) and a nonempty reason.
-5. Only the chair finalizes, and only after two reviews. Two approvals => approved; two rejections => rejected; every other combination => changes requested. The chair cannot choose a different result.
-6. Only the author can revise a changes-requested proposal. This opens a new round, clears assignments, retains prior summaries/reviews/history, and requires new assignment and fresh reviews. Old reviews cannot decide a new round.
-7. The author can withdraw only before assignment or while changes are requested. Terminal decisions cannot be reopened in this MVP.
+## Problem and workflow
+
+Small communities review workshop ideas and shared initiatives in chats, where decisions and requests for changes lose context. ReviewQueue gives proposals explicit states, two assigned reviewer addresses, written reasons, and retained round history.
+
+1. Anyone creates a workspace and becomes its chair.
+2. An address submits a public proposal.
+3. The chair assigns two distinct valid non-author reviewer addresses. Assignments remain fixed during the round.
+4. Each reviewer submits one written `approve`, `changes`, or `reject` recommendation per round.
+5. The chair finalizes only after two reviews. Two approvals approve; two rejections reject; every other pair requests changes. The chair cannot override the rule.
+6. Only the author can revise a changes-requested proposal. Revisions open a new round, clear assignments, and preserve previous reviews and history.
+7. The author can withdraw only while submitted or changes-requested. Final decisions cannot be reopened in this MVP.
+
+Initial intended user: a coordinator, two reviewers, and a proposer in a builder community. This target remains an assumption until validated with consenting external users.
+
+## Run the new live frontend
+
+Node 20+; no npm runtime dependencies:
+
+```sh
+node live-server.mjs
+```
+
+Open http://localhost:3200. The static server binds `0.0.0.0`; the browser reads only the fixed public Onyx HTTPS RPC. It never calls a second sandbox service through browser-facing localhost URLs. Reading requires internet access but no wallet. For Adena, use a normal browser tab with the extension installed; restricted embedded previews may not expose wallet extensions or network access.
+
+### Host it for free
+
+Deploy the **contents of `live/`** as a static website (for example, manual Netlify Drop). `index.html`, `app.mjs`, `chain.mjs`, `proto.mjs`, `read-expression.mjs`, `styles.css` and `demo.html` must be at the site's top level. Do not upload the whole repository as the static site's root, or open the HTML from inside a ZIP.
+
+The downloaded website bundle is arranged as a `ReviewQueue-Live/` folder ready to drag onto a static host. The user must perform hosting unless a deployment integration is explicitly connected. The hosted custom app is now available at https://legendary-mandazi-34780c.netlify.app .
+
+### Live transaction flow
+
+1. **Connect Adena:** checks the selected wallet's network is `onyx-1`. Mainnet/wrong-network writes are blocked. No private key, recovery words, or key export is requested.
+2. **Fill an action:** controls are derived from the connected address and fresh chain state, not a simulated identity selector. Address checksum, text byte limits, and basic argument validation run locally; the realm remains authoritative.
+3. **Inspect and sign:** choose a storage cap (0.5, 1 or 2 testnet GNOT). Adena signs one `/vm.m_call`, without broadcasting. The returned bytes are decoded and checked against the exact caller, realm, function, arguments, empty send amount, deposit cap and memo. Network fee must be at most 0.1 testnet GNOT. Only ordinary single-account signatures are currently supported.
+4. **Simulate:** send the same signed bytes only to official Onyx `.app/simulate`. The signature is valid transaction authorization: never share encoded signed bytes. A simulation is not a deployment or a security audit.
+5. **Explicitly broadcast:** only after simulation passes, tick the separate authorization and accept the final browser confirmation. **No second wallet popup appears.** The app rechecks the wallet/network, account sequence and permissions, repeats simulation, then submits the exact bytes once.
+6. **Verify receipt/state:** only a committed, successful chain response is reported as success. On broadcast timeout/transport error, the result is unknown and its public hash is retained for receipt checking. The app blocks new actions for that address while the last saved receipt is unresolved. No automatic retry or optimistic proposal mutation.
+
+Signed bytes stay only in tab memory; closing/reloading the page discards them. Only theme preference and public receipt metadata are saved by the live app. Local UI disconnect does not revoke Adena's site permission; revoke access separately in the wallet if desired.
+
+## Separate sandbox mode
+
+`live/demo.html` and the original `web/index.html` are explicitly labelled fictional browser sandboxes. Their role selector is not authentication. Demo state uses localStorage and never sends chain transactions. The live app links to the demo as a separate page; it never silently substitutes demo records on RPC failure.
+
+The original local-development server remains available:
+
+```sh
+node server.mjs
+```
+
+That serves the sandbox at http://localhost:3000 and its historical read-only local-chain status endpoint. It is not the new live frontend. A sandbox hosted without that endpoint shows the local-status check unavailable.
 
 ## Architecture
 
-```
-Browser sandbox (localStorage, fictional identities)
-    └── GET /api/realm → Node HTTP server → local Gno RPC qrender
+```text
+live/index.html + app.mjs (static frontend, persistent light/dark preference)
+  ├─ fixed Onyx HTTPS RPC → read-only realm queries → real proposal/history UI
+  ├─ Adena SignTx → exact signed-call inspector → official simulation query
+  └─ explicit final confirmation → broadcast_tx_commit → receipt + fresh read
 
-Native Gno path (separate from sandbox)
-    gnoweb Actions / gnokey → Gno realm → persisted workspaces,
-    proposals, assigned reviewers, round history and decision rules
+Separate demo.html / web/index.html → fictional localStorage workflow only
+
+Gno realm → persisted workspaces, assignments, reviews, rounds and decision rules
 ```
 
-**Why Gno:** shared mutable realm state and crossing-function caller authorization enforce the workflow. Native `Render` gives an independently inspectable view without depending on the custom frontend. A centralized database could also implement this workflow; the trade-off here is public, independently queryable state in exchange for privacy, storage and network constraints. Gno is not merely a receipt added after offchain decisions.
+**Why Gno:** shared realm state and crossing-function caller authorization enforce the workflow. Native Render provides a separately inspectable public view. A centralized database could implement a similar process; here the trade-off is independently queryable public state at the cost of privacy, storage fees and network constraints. It is not merely a blockchain receipt for off-chain decisions.
+
+### Read projection and view bounds
+
+The deployed `Snapshot()` exports only a small summary, not authors/reviewers/full history. To avoid redeploying an active realm, the new frontend uses a fixed, bounded **read-only `vm/qeval_json` expression** in `live/read-expression.mjs`, reading the existing public realm variables and returning a JSON string. It does not call mutating functions or send a transaction. This projection is coupled to this exact realm schema and must be retested if code/network formats change.
+
+The live view loads at most **100 workspaces**, the **latest 20 proposals**, and the **latest 50 reviews and history entries per loaded proposal**. Counts clearly distinguish loaded records from chain totals; exports are labelled limited views. An outage marks prior data stale and disables writes. There is no full-data pagination or archive export yet. A query that exceeds node execution/output limits fails visibly rather than producing fake records.
 
 ### Realm API
-
-Local development module: `gno.land/r/reviewqueue_demo/reviewqueue` (`realm/`).
-
-Uploaded Onyx module: `gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/reviewqueue` (`deployments/onyx/realm/`). Do not repeat AddPackage: this path is already uploaded and awaiting activation.
-
-- [Package-check status](https://gpas.onyx.testnets.gno.land/?path=gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/reviewqueue)
-- [Expected native realm URL (may not render until activation)](https://latest.testnets.gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/reviewqueue)
-- [Public transaction receipt](https://rpc.onyx.testnets.gno.land/tx?hash=0xfaa66c0156973986d5770506009ba166b3d0b24f4f88f48acab13b0c882763df&prove=false)
 
 - `CreateWorkspace(name, purpose)`
 - `Submit(workspaceID, title, summary, category)`
@@ -65,99 +112,70 @@ Uploaded Onyx module: `gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/revie
 - `Finalize(id)`
 - `Revise(id, summary)`
 - `Withdraw(id)`
-- `Snapshot()` — lightweight read-only JSON summary, not a complete history export
-- `Render(path)` — native Markdown with individual proposal/history pages
+- `Snapshot()` — lightweight JSON summary
+- `Render(path)` — Markdown with proposal-history views
 
-Crossing functions accept a `realm` first argument in Gno. From a wallet/gnokey call this is supplied by the runtime. Authorization uses `cur.Previous().Address()`, never an actor parameter supplied by the caller.
+Crossing functions have a leading `realm` argument supplied by the runtime in wallet calls. Authorization uses `cur.Previous().Address()`, never an actor parameter passed by the frontend.
 
-## Run the website
+## Reproduce tests
 
-Node 20+; no runtime npm dependencies:
+### Native Gno
 
-```sh
-node server.mjs
-```
-
-Open http://localhost:3000. Without a local chain the sandbox remains functional and the status dialog reports the chain unavailable.
-
-Or open `web/index.html` directly for the standalone sandbox. Persistence depends on browser localStorage permissions; the file viewer may restrict storage or network access. Download and open in a browser if needed.
-
-## Run Gno tests and local chain
-
-Install Gno using official instructions: https://docs.gno.land/builders/install
-
-This build used **release v1.8.0**; do not silently upgrade between local tests and testnet deployment. The matching Gno source tree must be available as GNOROOT when using release binaries whose compiled root points to a CI directory. Example:
+Tested with **Gno v1.8.0 / language 0.9**. Install official tools: https://docs.gno.land/builders/install . With the matching source/stdlib tree as `GNOROOT` if needed:
 
 ```sh
-# Install official binaries for the tested version.
-curl -fsSL https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh -o install-gno.sh
-# Inspect before executing.
-sh install-gno.sh --version v1.8.0
-
-# Obtain matching stdlib/examples for GNOROOT if not bundled in your installation.
-git clone --depth 1 --branch v1.8.0 https://github.com/gnolang/gno.git ../gno-toolchain
-export GNOROOT="$(cd ../gno-toolchain && pwd)"
-export PATH="$HOME/.gno/bin:$PATH"
-
-cd realm
+export GNOROOT=/path/to/matching/gno-source
+cd deployments/onyx/realm
 gno fmt .
 gno lint .
 gno test -v .
+```
+
+`deployments/onyx/realm/` is the exact address-specific source, plus tests added for reproducibility. The upload contained only `reviewqueue.gno` and `gnomod.toml`. `realm/` retains the original local development module `gno.land/r/reviewqueue_demo/reviewqueue`. To inspect that local chain:
+
+```sh
+cd realm
 gnodev local -root "$GNOROOT" -unsafe-api=false .
 ```
 
-Run Node in a second terminal. Native realm page: http://localhost:8888/r/reviewqueue_demo/reviewqueue . The native Actions tab supports real local-chain calls with separately funded local development keys; test-only mock callers are used by the unit tests, not by production functions. A public Onyx AddPackage transaction has separately been committed; activation and application calls remain unverified.
-
-For a live preview on a remote workspace, bind `-web-listener 0.0.0.0:8888`. The Node server always binds 0.0.0.0 and calls Gno RPC internally, so frontend code never uses a browser-facing localhost backend address.
-
-### Browser checks
-
-With Node server and local Gno chain running:
+### Live client
 
 ```sh
+node docs/live-unit-tests.mjs
 npm install --no-save playwright
 npx playwright install --with-deps chromium
-node docs/browser-check.mjs
+# Start node live-server.mjs in a separate terminal first.
+node docs/live-browser-check.mjs
 ```
 
-Checks include approval flow, revisions, history preservation, new-round isolation, safe text rendering, storage reload, empty search, local-realm response, mobile overflow, and runtime errors. Tooling dependencies are not necessary for ordinary website use.
+Optional `REVIEWQUEUE_LIVE_URL` changes the tested frontend URL. Optional `PLAYWRIGHT_MODULE` points to an installed Playwright ESM module.
 
-## Safety and limits
+- **41 unit checks:** exact signed-call guard, altered caller/realm/function/args/cap/send/fee/memo/multiple-message rejection, Bech32 checksums, all action argument validation, UTF-8 bounds and role/state permissions.
+- **25 browser checks:** actual Onyx reads, approved proposal and history, separate demo/no impersonation, missing wallet, themes, mobile overflow, escaped user HTML, sign/simulate/authorize/broadcast gates, cancellation, account/network changes, failed simulation, commit refresh, correct base64 receipt hash, unknown outcomes and duplicate-action blocking. All signing/broadcasting in these tests is mocked and RPC-intercepted; only read checks contact real Onyx.
+- Evidence: `docs/live-unit-test-output.txt`, `live-browser-results.json`, `live-light.png`, `live-dark.png`, `live-mobile.png`, `live-proposal.png`.
+- Historical demo test scripts/evidence remain under `docs/`. They test the separate sandbox, not the live wallet flow.
 
-- **All realm content is public and may be permanently replicated.** Do not put personal data, applications containing secrets, documents, or sensitive grievances onchain.
-- Wallet addresses are not verified humans. A chair can select biased reviewers, create Sybil identities, or collude. Two addresses do not guarantee independence or fairness.
-- A chair can stall assignment/finalization. There is no deadline, appeal, chair transfer, or liveness guarantee in this MVP.
-- Creator authorization and reviewer validity are enforced; no payments are accepted or managed by application code. Do not send funds to this realm.
-- User-generated Markdown is escaped. No arbitrary HTML or offsite user links are rendered.
-- Text limits and overall caps (1,000 workspaces, 10,000 proposals) limit some abuse, but public submission remains spam-prone. These are prototype limits, not a production scaling design. History and render output can grow; pagination, per-workspace indexing and rate limits are pending.
-- Local tests are not an independent security audit. gnodev can reset and local state is ephemeral.
-- Native chain access does not depend on trusting the demo identity switcher.
+## Safety and limitations
 
-## Next milestones (not completed)
+- **Unaudited prototype. Public data can be permanent.** Never include private documents, personal data, credentials or sensitive grievances. Frontend escaping does not make public posting private.
+- Addresses are not verified humans. A chair may choose biased/Sybil reviewers or stall; no appeal, deadlines, chair transfer or guaranteed liveness exists.
+- App code does not accept/manage payments. Network fees and storage deposits still apply to writes. Failed transactions may consume fees. Do not send funds to the realm; use only free Onyx tokens.
+- Signed transactions can be broadcast by anyone holding them. The utility sends them only to official Onyx simulation/broadcast after the described consent flow; they are not logged or persisted by app code. RPC operators can see simulated signed bytes. Never share them.
+- Chain state and account sequence can change between checks and inclusion. Final on-chain execution is authoritative. A timeout is an unknown outcome, not proof of failure. Browser storage can be cleared; receipt persistence is best-effort, so do not blindly retry after reload.
+- Frontend permissions are convenience checks, not a security boundary. A fake frontend/compromised host can lie; inspect Adena and the native realm. No mainnet or cross-chain support.
+- Text/global realm caps (1,000 workspaces, 10,000 proposals) do not solve spam, unbounded history or gas growth. The UI's bounded read projection is not a complete scaling solution.
+- Account refresh is checked on focus and periodically while connected; wallet/network are rechecked before signing/simulation/broadcast. A known wallet-integration or schema mismatch fails closed; no arbitrary CLI/key-import fallback.
+- The real public-chain approval test uses self-controlled accounts and does not validate community usefulness or prove independent testers.
 
-1. Verify Onyx activation without resubmitting the upload. If still inert despite a passed package check, ask the network maintainers to inspect the pending activation.
-2. Execute and verify the first real workspace/proposal calls once active. Upload evidence is already recorded; application mutation evidence is still pending.
-3. Add a distinct connected-wallet mode. Read real proposals, build native Gno calls, show signing previews, and distinguish demo from chain data visibly.
-4. Exercise create → assign → two reviews → finalize and revision → fresh reviews with separate consenting testers. Do not present self-controlled addresses as independent user traction.
-5. Validate the workflow with one actual community; collect usability feedback, improve spam/liveness controls, and build a concise demo and submission package.
+## Remaining milestones
 
-## Verify the uploaded module locally
-
-The address-specific package was tested with the same 22 tests. From the repository root, with Gno v1.8.0 and GNOROOT configured:
-
-```sh
-cd deployments/onyx/realm
-gno test -v .
-```
-
-The deployed upload contains only `gnomod.toml` and `reviewqueue.gno`. The test file was added to this repository for reproducibility and is not part of the uploaded transaction.
-
-### Deployment utility caution
-
-`tools/onyx-deploy/` is a separate static utility, not the finished app. It can request a real signature and broadcast an AddPackage transaction after an exact-source check, successful simulation, separate acknowledgement and final confirmation. **Do not use it to upload the existing path again.** Guards enforce the expected wallet, Onyx, exact source, no attached send amount, max storage deposit 20 testnet GNOT and fee at most 0.1 testnet GNOT. Source integrity pinning must be updated intentionally if packaging changes. It is unaudited; there is no generic mainnet deploy feature. Private keys remain in Adena.
+1. Completed: host the frontend and validate genuine Adena writes through it.
+2. Completed: changes-requested → author revision → new assignments/reviews → approved Round 2, retaining all 10 history entries. All accounts are self-controlled; this is not independent adoption.
+3. Gather consenting external usability feedback, improve liveness/spam handling and add pagination.
+4. Publish the latest source/evidence, record the demo video and complete the hackathon submission before its deadline.
 
 ## License and attribution
 
-MIT, see LICENSE. Gno toolchain and its built-in libraries are third-party dependencies from https://github.com/gnolang/gno (consult their licenses). Tests import `gno.land/p/nt/testutils/v0` from that repository (preserve its source license if vendored). Playwright is a testing dependency (Apache-2.0). No third-party images, fonts, paid APIs, or external CDNs are used in the website.
+MIT, see LICENSE. Gno toolchain/libraries and `gno.land/p/nt/testutils/v0` are third-party dependencies from https://github.com/gnolang/gno; consult their licenses. Playwright is a development-only dependency (Apache-2.0). The frontend has no third-party runtime scripts, fonts, images, CDNs or paid APIs.
 
-AI coding assistance was used for this prototype. It is not an audit. Project direction selected by the user: community proposal review. Sample names, proposals and activity are fictional.
+AI coding assistance was used. It is not an audit. Project direction selected by the user: community proposal review. Demo identities are fictional. The live workshop test uses the user's own three accounts, as disclosed on-chain.

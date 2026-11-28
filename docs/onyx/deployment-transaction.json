@@ -17,5 +17,5 @@
       "GasUsed": "11158764"
     }
   },
-  "note": "Raw transaction bytes omitted. Exact source match independently verified; see verification.json."
+  "note": "Raw transaction bytes omitted; exact prepared source was independently verified before omission."
 }

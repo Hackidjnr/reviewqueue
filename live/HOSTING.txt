@@ -1,0 +1,24 @@
+ReviewQueue — live Onyx frontend
+
+THIS IS THE WEBSITE FOLDER, NOT A NEW REALM DEPLOYMENT.
+Your existing Gno realm is already active. Do not repeat AddPackage.
+
+1. Extract ReviewQueue-Live.zip.
+2. Upload the extracted ReviewQueue-Live folder to https://app.netlify.com/drop (free manual static hosting), or update an existing site's production deploy by uploading this folder.
+3. The folder root must contain index.html, styles.css, app.mjs, chain.mjs, proto.mjs, read-expression.mjs, and demo.html. Do not open index.html inside the ZIP or from a local file URL.
+4. Open the resulting HTTPS website in the same browser as Adena. A restricted embedded preview may block wallet injection or external network access; use a normal browser tab.
+5. WITHOUT connecting a wallet, the live dashboard should show proposal #1, Host a community onboarding workshop, Approved, with 2/2 reviews. Open it to inspect both written reasons and all five history entries.
+6. Use the sun/moon button to switch themes. Then click Connect Adena. Confirm the requested site domain matches your new hosting URL. Connect only; do not approve any transaction yet. Keep Adena on Onyx (onyx-1).
+7. Send the site URL and a screenshot of the connected live dashboard. We'll validate a new real-wallet action through this UI next.
+
+The live page uses real public-chain data. Demo sandbox is a separate clearly labelled page. No fake data is inserted if the RPC fails.
+
+SAFETY
+This UI CAN request signatures and broadcast application transactions, but only via separate explicit steps. There is no automatic deployment, transfer, or broadcast. It never requests wallet keys/recovery words. New writes require: action preview -> Adena sign-only approval -> successful simulation -> separate acknowledgement -> final browser confirmation. The final broadcast does not open another Adena popup. Signed transaction bytes stay only in tab memory; don't share them. Only public receipt metadata and theme preference are saved.
+
+Use free Onyx testnet tokens only. Cap options are 0.5, 1 or 2 testnet GNOT; they are maximum storage deposits, not estimated costs. The exact signed fee must be <=0.1 testnet GNOT. Never send attached tokens to the realm. All posted content is public and may be permanent.
+
+VERIFICATION BOUNDARY
+Actual Onyx reads and the earlier native-Actions approval workflow are confirmed. The NEW UI's transaction flow passed mock-only tests (no real broadcasts). A genuine user-signed transaction through THIS custom UI remains to be validated. This is unaudited software, not proof of fairness, independent users, or prize eligibility.
+
+Public-chain read limits: first 100 workspaces, latest 20 proposals, latest 50 reviews/history entries per proposal. Records/exports clearly indicate limited views. A timeout after a broadcast means the outcome may be unknown: use Check public receipt and do not repeat the action blindly.

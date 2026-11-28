@@ -1,0 +1,31 @@
+{
+  "checks": 25,
+  "passed": [
+    "real Onyx approved proposal appears",
+    "wallet not needed to read / no role impersonator",
+    "live full history and both written reviews read",
+    "light/dark toggle persists after reload",
+    "390px mobile has no horizontal overflow",
+    "missing wallet gives actionable message",
+    "live reads sent no broadcasts",
+    "untrusted proposal HTML is escaped",
+    "broadcast initially locked",
+    "sign-only never auto-broadcasts",
+    "successful simulation still needs explicit acknowledgement",
+    "cancel final confirmation sends nothing",
+    "exact signed transaction broadcast once with immediate re-simulation",
+    "commit refreshes public data; no optimistic fake success",
+    "receipt lookup uses correct base64 hash and confirms block",
+    "only receipt metadata stored, not signed bytes",
+    "failed simulation blocks broadcast and discards signature",
+    "mainnet/wrong chain blocks writes",
+    "account switch after preview blocks signing",
+    "network failure after broadcast reports unknown outcome, not no-send",
+    "unverified prior broadcast blocks a duplicate action",
+    "chair cannot impersonate reviewer or finalize after one review",
+    "assigned wallet sees review action after account switch",
+    "RPC outage labels stale data and disables writes",
+    "no uncaught browser errors in live-read checks"
+  ],
+  "scope": "Real Onyx reads; all signing and broadcasting mocked/intercepted. No real broadcasts or user signatures by this test."
+}

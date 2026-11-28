@@ -15,11 +15,23 @@
     "path": "gno.land/r/g1plzh3j25w8l7mrc4htm9xn0vekqqpxf5k9k8aa/reviewqueue"
   },
   "exactPreparedSourceMatch": true,
-  "activation": "inert",
-  "activationReason": "waiting for a package approver to enable it",
+  "activation": "live",
+  "activationReason": "Confirmed by qpkgmeta_json and successful native Render",
   "balanceAfterUpload": "99987725ugnot",
   "feePaid": "12275ugnot",
   "sequence": "1",
   "gpasVerdict": "passed",
-  "note": "Upload committed successfully. Active Render still unavailable at verification. Do not resubmit AddPackage."
+  "note": "Upload committed successfully. Active Render still unavailable at verification. Do not resubmit AddPackage.",
+  "functionalTest": "One workspace, one test proposal, two written approve reviews, and chair Finalize confirmed on public Onyx",
+  "testingIdentityDisclosure": "All three accounts controlled by the same user; not independent adoption",
+  "currentFrontend": "https://legendary-mandazi-34780c.netlify.app",
+  "customFrontendValidation": {
+    "proposalID": 2,
+    "status": "approved",
+    "round": 2,
+    "historyEntries": 10,
+    "workflow": "submit, assign, two changes reviews, finalize changes, revise, assign, two approve reviews, finalize approved",
+    "identityDisclosure": "All three accounts controlled by the user; functional test, not independent adoption",
+    "evidence": "proposal-2-finalized.json"
+  }
 }
